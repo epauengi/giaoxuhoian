@@ -10,7 +10,7 @@ export function Footer({ locale = "vi" }: { locale?: Locale } = {}) {
   return (
     <CinematicFooter
       locale={locale}
-      eyebrow={d.masthead.official}
+      eyebrow={d.masthead.demo}
       title={d.masthead.parish}
       description={d.footer.description}
       contact={{ address: translate(locale, GIAO_XU.diaChi), email: GIAO_XU.email }}

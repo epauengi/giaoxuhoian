@@ -5,7 +5,7 @@ import { localePath } from "@/lib/i18n/routing";
 const BASE = "https://giaoxuhoian.vn";
 export const siteSeo = {
   name: "Giáo xứ Hội An",
-  description: "Cổng thông tin chính thức của Giáo xứ Hội An: giờ lễ, Bí tích, tin tức, Lời Chúa và sinh hoạt cộng đoàn.",
+  description: "Website mẫu giới thiệu Giáo xứ Hội An: giờ lễ, Bí tích, tin tức, Lời Chúa và sinh hoạt cộng đoàn.",
 } as const;
 
 export function localizedMetadata(locale: Locale, title: string, description: string = siteSeo.description, path = "/"): Metadata {

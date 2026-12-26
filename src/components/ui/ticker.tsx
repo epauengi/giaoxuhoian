@@ -21,7 +21,7 @@ export function Ticker({
     <div aria-hidden={copy || undefined} className={cn("flex shrink-0 items-center", copy && "ticker-copy")}>
       {items.map((item) => (
         <span key={`${copy ? "copy" : "item"}-${item}`} className="ticker-item flex items-center">
-          <span className="mx-4 shrink-0 bg-accent px-2 py-0.5 font-mono text-xs font-medium uppercase tracking-widest text-paper">
+          <span className="mx-4 shrink-0 rounded-full bg-accent-on-ink px-2.5 py-0.5 font-sans text-xs font-semibold text-ink">
             {ticker.label}
           </span>
           <span className="font-sans text-sm">{item}</span>

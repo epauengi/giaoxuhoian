@@ -1,56 +1,95 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getNextMass, NextMassResult } from "@/lib/data/gio-le";
+import { getNextMass, type NextMassResult } from "@/lib/data/gio-le";
 import { translate } from "@/lib/i18n/content";
+import type { Locale } from "@/lib/i18n/config";
 
-export function NextMassBadge({ fallbackDate, locale = "vi" }: { fallbackDate?: string; locale?: import("@/lib/i18n/config").Locale }) {
+export function NextMassBadge({
+  fallbackDate,
+  locale = "vi",
+  className,
+  showReference = false,
+  variant = "light",
+}: {
+  fallbackDate: string;
+  locale?: Locale;
+  className?: string;
+  showReference?: boolean;
+  variant?: "dark" | "light";
+}) {
   const [nextMass, setNextMass] = useState<NextMassResult | null>(null);
 
   useEffect(() => {
-    // Cập nhật Thánh lễ kế tiếp theo thời gian máy client
-    const update = () => {
-      setNextMass(getNextMass(new Date()));
-    };
+    const update = () => setNextMass(getNextMass(new Date()));
     update();
-    const timer = setInterval(update, 60000);
+    const timer = setInterval(update, 60_000);
     return () => clearInterval(timer);
   }, []);
 
-  // Server render hoặc lúc chưa mount dùng fallbackDate
-  const current = nextMass || getNextMass(fallbackDate ? new Date(fallbackDate) : new Date());
+  const current = nextMass ?? getNextMass(new Date(fallbackDate));
+  const isEn = locale === "en";
+  const hours = Math.floor(current.diffMinutes / 60);
+  const minutes = current.diffMinutes % 60;
+  const countdown = isEn
+    ? `in ${hours ? `${hours} hr` : ""}${hours && minutes ? " " : ""}${minutes ? `${minutes} min` : ""}`
+    : `${hours ? `${hours} giờ` : ""}${hours && minutes ? " " : ""}${minutes ? `${minutes} phút` : ""} nữa`;
 
-  const formatCountdown = (diff: number) => {
-    const hours = Math.floor(diff / 60);
-    const mins = diff % 60;
-    if (locale === "en") return hours === 0 ? `in ${mins} min` : mins === 0 ? `in ${hours} hr` : `in ${hours} hr ${mins} min`;
-    if (hours === 0) return `${mins} phút nữa`;
-    if (mins === 0) return `${hours} giờ nữa`;
-    return `${hours}h ${mins}p nữa`;
-  };
+  const isDark = variant === "dark";
 
   return (
-    <div className="mb-4 border border-ink bg-ink p-3.5 text-paper">
-      <div className="flex flex-wrap items-center justify-between gap-1.5">
-        <span className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-neutral-300">
-          <span className="inline-block h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-          {locale === "en" ? "NEXT MASS" : "LỄ KẾ TIẾP"}
-        </span>
-        <span className="font-mono text-sm font-medium text-paper">
-          {formatCountdown(current.diffMinutes)}
-        </span>
-      </div>
-      <div className="mt-2 flex items-baseline justify-between gap-2">
-        <span className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-paper">
+    <div
+      className={
+        className ??
+        (isDark
+          ? "text-paper"
+          : "rounded-2xl border border-muted bg-white p-5 text-ink")
+      }
+    >
+      <p
+        className={`next-mass-label flex items-center gap-2 font-sans text-sm font-medium ${
+          isDark ? "text-paper/80" : "text-neutral-600"
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`size-2 shrink-0 rounded-full ${isDark ? "bg-seal" : "bg-accent"}`}
+        />
+        <span>{isEn ? "Next scheduled Mass" : "Lễ kế tiếp theo lịch"}</span>
+      </p>
+
+      <div className="next-mass-line mt-1.5 flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
+        <time
+          dateTime={current.time}
+          className={`next-mass-time font-serif font-medium leading-none tracking-[-0.03em] tabular-nums ${
+            isDark
+              ? "text-[clamp(2.65rem,4vw,3.35rem)] text-accent-on-ink"
+              : "text-4xl text-accent"
+          }`}
+        >
           {current.time}
-        </span>
-        <span className="font-sans text-xs font-semibold uppercase tracking-wider text-neutral-300">
-          {translate(locale, current.dayLabel)}
-        </span>
+        </time>
+        <div className="space-y-0.5 font-sans text-sm">
+          <p className={isDark ? "font-semibold text-paper" : "font-semibold text-ink"}>
+            {translate(locale, current.dayLabel)} ({countdown})
+          </p>
+          <p className={isDark ? "text-paper/75" : "text-neutral-600"}>
+            {current.note
+              ? `${translate(locale, current.note)}, ${isEn ? "Hoi An time" : "giờ Hội An"}`
+              : isEn
+                ? "Hoi An time"
+                : "Giờ Hội An"}
+          </p>
+        </div>
       </div>
-      {current.note && (
-        <p className="mt-1.5 font-body text-xs italic text-neutral-300">
-          {translate(locale, current.note)}
+
+      {showReference && (
+        <p
+          className={`mt-3 font-sans text-xs ${
+            isDark ? "text-paper/70" : "text-neutral-600"
+          }`}
+        >
+          {isEn ? "Reference schedule" : "Lịch tham khảo"}
         </p>
       )}
     </div>

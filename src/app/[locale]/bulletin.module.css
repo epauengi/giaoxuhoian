@@ -1,0 +1,410 @@
+/* Ánh đèn phố Hội — scoped public subpages. */
+.page {
+  --font-body: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.page :is(h1, h2, h3) {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.page :is(a, button, input, select, textarea):focus-visible,
+.globalState a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.page :is(input, select, textarea) {
+  caret-color: var(--color-accent);
+}
+
+.routeHeader,
+.inkBand {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.routeHeader {
+  overflow: hidden;
+  background-image: radial-gradient(ellipse at 90% 10%, #1c4460 0%, transparent 62%);
+}
+
+.routeHeader::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4.75rem max(3%, calc((100% - 82rem) / 2)) -7rem auto;
+  width: clamp(10rem, 24vw, 21rem);
+  border: 1px solid rgb(242 193 102 / 22%);
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
+}
+
+.routeHeaderNoArch::before {
+  display: none;
+}
+
+/* Generous top clearance so the floating single-line header never overlaps subpage headings */
+.routeHeader > :global(.parish-shell) {
+  padding-top: clamp(6.75rem, 11vw, 8.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.routeHeader :global(.text-ink),
+.routeHeader :global(.text-paper) {
+  color: var(--color-paper);
+}
+
+.routeHeader :global(.text-neutral-500),
+.routeHeader :global(.text-neutral-600),
+.routeHeader :global(.text-neutral-700) {
+  color: #d6e1eb;
+}
+
+.routeHeader :global(.text-accent) {
+  color: var(--color-accent-on-ink);
+}
+
+.routeHeader :global(.border-muted) {
+  border-color: rgb(247 248 250 / 22%);
+}
+
+.routeHeader :global(.bg-paper),
+.routeHeader :global(.bg-parish-stone) {
+  background: var(--color-sanctuary-mid);
+}
+
+.routeHeader :global(.bg-accent) {
+  color: var(--color-ink);
+  background: var(--color-accent-on-ink);
+}
+
+.routeHeader :global(.bg-accent:hover) {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.routeHeader :global(.border-accent) {
+  border-color: var(--color-accent-on-ink);
+}
+
+.routeHeader :global(.bg-ink) {
+  background: var(--color-accent-on-ink);
+  color: var(--color-ink);
+}
+
+.routeHeader :global(.bg-ink:hover) {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.routeHeader :is(a, button):focus-visible,
+.inkBand :is(a, button):focus-visible {
+  outline-color: var(--color-accent-on-ink);
+}
+
+.routeHeader a:global(.bg-paper):hover {
+  color: var(--color-accent-on-ink);
+}
+
+.softBand {
+  background: var(--color-parish-stone);
+}
+
+.inkBand {
+  background-image: radial-gradient(ellipse at 0% 100%, #194360 0%, transparent 65%);
+}
+
+.inkTextMuted {
+  color: #d6e1eb;
+}
+
+.inkRule {
+  border-color: rgb(247 248 250 / 18%);
+}
+
+.inkCard,
+.inkCardInteractive {
+  min-width: 0;
+  border: 1px solid rgb(247 248 250 / 18%);
+  border-radius: 1rem;
+  background: rgb(247 248 250 / 5%);
+}
+
+.inkCardInteractive {
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.inkCardInteractive:is(:hover, :focus-visible) {
+  border-color: var(--color-accent-on-ink);
+  background: rgb(247 248 250 / 10%);
+}
+
+.card,
+.paperSill,
+.bulletinSill,
+.formSurface {
+  min-width: 0;
+  border: 1px solid var(--color-muted);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.card {
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+}
+
+.cardLink {
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardLink:is(:hover, :focus-visible) {
+  border-color: var(--color-accent);
+  background: var(--color-neutral-100);
+}
+
+.emptyNotice {
+  border: 1px solid var(--color-muted);
+  border-radius: 1rem;
+  background: var(--color-parish-stone);
+}
+
+.ledgerCell,
+.ledgerCellInteractive {
+  min-width: 0;
+  border: 1px solid var(--color-muted);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.ledgerCellInteractive {
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ledgerCellInteractive:is(:hover, :focus-within) {
+  border-color: var(--color-accent);
+  background: var(--color-neutral-100);
+}
+
+.filterTab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.65rem;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--color-muted);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-ink);
+  font: 600 0.875rem/1.4 var(--font-sans);
+  text-align: center;
+  transition:
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filterTab:is(:hover, :focus-visible) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filterTabActive,
+.filterTabActive:is(:hover, :focus-visible) {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-accent-on-ink);
+}
+
+.archedPhoto {
+  border-radius: 45% 45% 1rem 1rem;
+}
+
+.schedule {
+  overflow: hidden;
+  padding-inline: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid var(--color-muted);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.massTime {
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--color-parish-stone);
+  color: var(--color-accent);
+}
+
+.reflectionList {
+  display: grid;
+  gap: 1rem;
+}
+
+.articleBody {
+  min-width: 0;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  border: 1px solid var(--color-muted);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.page .articleBody :global(.prose-newsprint) {
+  max-width: 65ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.8;
+}
+
+.articleBody :global(.prose-newsprint) :is(h2, h3, h4) {
+  margin-block: 1.9em 0.65em;
+  font-family: var(--font-serif);
+  line-height: 1.25;
+}
+
+.articleBody :global(.prose-newsprint) a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+.articleBody :global(.prose-newsprint) blockquote {
+  margin-inline: 0;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--color-muted);
+  border-radius: 0.875rem;
+  background: var(--color-parish-stone);
+  color: var(--color-ink);
+}
+
+.articleBody :global(.prose-newsprint) img {
+  border-radius: 0.875rem;
+}
+
+.archiveTable {
+  overflow-x: auto;
+  border: 1px solid var(--color-muted);
+  border-radius: 1rem;
+  background: #fff;
+  scrollbar-color: var(--color-accent) var(--color-parish-stone);
+}
+
+.archiveTable th {
+  padding-block: 0.95rem;
+  font-weight: 600;
+}
+
+.archiveTable td {
+  padding-block: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.formSurface :is(input:not([type="checkbox"]), select, textarea) {
+  min-height: 2.75rem;
+  border: 1px solid var(--color-muted);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.formSurface :is(input, textarea)::placeholder {
+  color: #5c7082;
+}
+
+.formSurface :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--color-seal);
+  background: #fff6f5;
+}
+
+.formSurface :is([role="alert"], [role="status"]) {
+  border: 1px solid var(--color-muted);
+  border-radius: 0.75rem;
+  background: var(--color-parish-stone);
+}
+
+.statePanel {
+  min-height: min(65vh, 34rem);
+  display: grid;
+  align-content: center;
+}
+
+.skeleton {
+  border-radius: 0.5rem;
+}
+
+.globalState {
+  width: min(100% - 2rem, 70rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding-block: 2rem;
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+}
+
+.globalStatePanel {
+  overflow: hidden;
+  display: grid;
+  border: 1px solid var(--color-muted);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.globalStatePanel > div {
+  min-width: 0;
+}
+
+.globalStatePanel h1 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.stateArch {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 15rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  border-radius: 50% 50% 1rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-accent-on-ink);
+}
+
+@media (min-width: 48rem) {
+  .globalStatePanel {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+
+  .stateArch {
+    min-height: 25rem;
+    margin: 2rem;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .routeHeader::before {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inkCardInteractive,
+  .ledgerCellInteractive,
+  .cardLink,
+  .filterTab {
+    transition: none;
+  }
+}

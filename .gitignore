@@ -49,3 +49,4 @@ PRODUCT.md
 /.impeccable/
 scripts/*
 !scripts/check-i18n.ts
+!scripts/check-next-mass.ts

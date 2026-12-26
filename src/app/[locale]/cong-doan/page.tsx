@@ -1,13 +1,13 @@
 import type { Locale } from "@/lib/i18n/config";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Ornament } from "@/components/ui/ornament";
-import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { DOAN_THE, KHOA_GIAO_LY } from "@/lib/data/doan-the";
 import { localePath } from "@/lib/i18n/routing";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizedPageMetadata } from "@/lib/seo";
 import { localize } from "@/lib/i18n/content";
+import bulletin from "../bulletin.module.css";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
@@ -23,50 +23,52 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function CongDoanPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
+  const isEn = locale === "en";
   const p = getDictionary(locale).page.community;
   const path = (href: string) => localePath(locale, href);
   const doanThe = localize(locale, DOAN_THE);
   const khoaGiaoLy = localize(locale, KHOA_GIAO_LY);
 
   return (
-    <>
-      <section className="newsprint-texture border-b border-ink">
-        <div className="mx-auto max-w-screen-xl px-4 py-12 sm:py-16">
-          <SectionHeader label={p.label} title={p.title} as="h1" />
-          <p className="max-w-2xl font-body text-base leading-relaxed text-neutral-600">
-            {locale === "en"
-              ? "Parish life is nurtured by associations and catechism programs. Each group has its own activity schedule and coordinator — contact the parish office to join."
-              : "Đời sống giáo xứ được nuôi dưỡng bởi các đoàn thể và chương trình giáo lý. Mỗi nhóm có lịch sinh hoạt và người phụ trách riêng — liên hệ văn phòng để tham gia."}
+    <div className={bulletin.page}>
+      <section className={bulletin.routeHeader}>
+        <div className="parish-shell">
+          <SectionHeader label={p.label} title={p.title} as="h1" invert />
+          <p className="max-w-2xl font-body text-[length:var(--text-body)] leading-relaxed text-paper/85">
+            {isEn
+              ? "Parish life is nurtured by associations and catechism programs. Each group has its own activity schedule and coordinator; contact the parish office to join."
+              : "Đời sống giáo xứ được nuôi dưỡng bởi các đoàn thể và chương trình giáo lý. Mỗi nhóm có lịch sinh hoạt và người phụ trách riêng; liên hệ văn phòng để tham gia."}
           </p>
         </div>
       </section>
 
-      {/* Organizations */}
-      <section className="border-b border-ink">
-        <div className="mx-auto max-w-screen-xl px-4 py-12">
-          <h2 className="mb-6 font-serif text-3xl font-bold">{p.organizations}</h2>
-          <div className="grid grid-cols-1 border-l border-t border-ink md:grid-cols-2 lg:grid-cols-3">
+      <section className="border-b border-muted">
+        <div className="parish-shell py-12 sm:py-16">
+          <h2 className="mb-6 font-serif text-[length:var(--text-section)] font-medium tracking-tight text-ink">
+            {p.organizations}
+          </h2>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {doanThe.map((dt) => (
-              <div key={dt.slug} className="border-b border-r border-ink p-6">
-                <p className="font-serif text-2xl font-bold">{dt.ten}</p>
-                {dt.boNang && (
-                  <p className="mt-1 font-mono text-xs uppercase tracking-widest text-accent">
-                    {p.patron}: {dt.boNang}
+              <div key={dt.slug} className={`${bulletin.card} flex flex-col justify-between`}>
+                <div>
+                  <h3 className="font-serif text-2xl font-medium text-ink">{dt.ten}</h3>
+                  {dt.boNang && (
+                    <p className="mt-1 font-sans text-sm font-medium text-accent">
+                      {p.patron}: {dt.boNang}
+                    </p>
+                  )}
+                  <p className="mt-3 font-body text-[length:var(--text-body)] leading-relaxed text-neutral-700">
+                    {dt.moTa}
                   </p>
-                )}
-                <p className="mt-3 font-body text-sm leading-relaxed text-neutral-600">{dt.moTa}</p>
-                <dl className="mt-4 space-y-1 border-t border-muted pt-3">
-                  <div className="flex gap-2">
-                    <dt className="font-sans text-xs font-bold uppercase tracking-widest text-neutral-500">
-                      {p.activities}:
-                    </dt>
-                    <dd className="font-body text-sm">{dt.lichSinhHoat}</dd>
+                </div>
+                <dl className="mt-5 space-y-2 border-t border-muted pt-3.5 text-sm">
+                  <div>
+                    <dt className="font-sans font-semibold text-neutral-600">{p.activities}</dt>
+                    <dd className="font-body text-ink">{dt.lichSinhHoat}</dd>
                   </div>
-                  <div className="flex gap-2">
-                    <dt className="font-sans text-xs font-bold uppercase tracking-widest text-neutral-500">
-                      {p.leader}:
-                    </dt>
-                    <dd className="font-body text-sm">{dt.phuTrach}</dd>
+                  <div>
+                    <dt className="font-sans font-semibold text-neutral-600">{p.leader}</dt>
+                    <dd className="font-body text-ink">{dt.phuTrach}</dd>
                   </div>
                 </dl>
               </div>
@@ -75,44 +77,40 @@ export default async function CongDoanPage({ params }: { params: Promise<{ local
         </div>
       </section>
 
-      {/* Catechism courses — inverted */}
-      <section className="newsprint-texture border-b border-ink bg-ink text-paper">
-        <div className="mx-auto max-w-screen-xl px-4 py-16">
+      <section className={bulletin.inkBand}>
+        <div className="parish-shell py-14 sm:py-18">
           <SectionHeader label={p.catechism} title={p.courses} invert />
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {khoaGiaoLy.map((k) => {
-              const isOpen = KHOA_GIAO_LY.find((course) => course.slug === k.slug)?.trangThai === "Dang mở";
-              return (
-                <div key={k.slug} className="border border-paper p-6">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-serif text-2xl font-bold">{k.ten}</h3>
-                    <Badge
-                      variant={isOpen ? "accent" : "outline"}
-                      className={!isOpen ? "border-paper text-paper" : ""}
-                    >
-                      {k.trangThai}
-                    </Badge>
-                  </div>
-                  <dl className="mt-4 space-y-2 font-body text-sm text-neutral-400">
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-widest">{p.audience}</dt>
-                      <dd>{k.doiTuong}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-widest">{p.schedule}</dt>
-                      <dd>{k.lichHoc}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-mono text-xs uppercase tracking-widest">{p.registration}</dt>
-                      <dd>{k.thoiGianDangKy}</dd>
-                    </div>
-                  </dl>
+            {khoaGiaoLy.map((k) => (
+              <div key={k.slug} className={`${bulletin.inkCard} flex flex-col justify-between p-6`}>
+                <div>
+                  <h3 className="font-serif text-2xl font-medium text-paper">{k.ten}</h3>
+                  <p className="mt-1 font-sans text-sm font-medium text-accent-on-ink">
+                    {k.trangThai}
+                  </p>
                 </div>
-              );
-            })}
+                <dl className={`mt-5 space-y-3 border-t border-paper/15 pt-4 font-body text-sm ${bulletin.inkTextMuted}`}>
+                  <div>
+                    <dt className="font-sans font-semibold text-accent-on-ink">{p.audience}</dt>
+                    <dd className="mt-0.5 text-paper">{k.doiTuong}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-sans font-semibold text-accent-on-ink">{p.schedule}</dt>
+                    <dd className="mt-0.5 text-paper">{k.lichHoc}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-sans font-semibold text-accent-on-ink">{p.registration}</dt>
+                    <dd className="mt-0.5 text-paper">{k.thoiGianDangKy}</dd>
+                  </div>
+                </dl>
+              </div>
+            ))}
           </div>
           <div className="mt-8">
-            <ButtonLink href={path("/lien-he?chu-de=giao-ly")} variant="secondary" className="border-paper text-paper hover:bg-paper hover:text-ink">
+            <ButtonLink
+              href={path("/lien-he?chu-de=giao-ly")}
+              className="bg-accent-on-ink text-ink hover:bg-paper hover:text-ink"
+            >
               {p.ask}
             </ButtonLink>
           </div>
@@ -120,6 +118,6 @@ export default async function CongDoanPage({ params }: { params: Promise<{ local
       </section>
 
       <Ornament />
-    </>
+    </div>
   );
 }

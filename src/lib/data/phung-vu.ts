@@ -53,5 +53,5 @@ const THEO_THU: Record<number, NgayPhungVu> = {
 };
 
 export function phungVuHomNay(date: Date): NgayPhungVu {
-  return THEO_THU[date.getDay()];
+  return THEO_THU[new Date(date.getTime() + 7 * 60 * 60_000).getUTCDay()];
 }

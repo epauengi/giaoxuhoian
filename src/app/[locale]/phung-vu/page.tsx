@@ -1,9 +1,9 @@
 import type { Locale } from "@/lib/i18n/config";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Ornament } from "@/components/ui/ornament";
-import { ButtonLink } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { NextMassBadge } from "@/components/blocks/next-mass-badge";
 import { localePath } from "@/lib/i18n/routing";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { localizedPageMetadata } from "@/lib/seo";
@@ -11,8 +11,13 @@ import {
   GIO_LE_THUONG_KY,
   GIO_LE_DAC_BIET,
   GIAI_TOI_CHAU_THANH,
+  NGAY_CAP_NHAT_GIO_LE,
 } from "@/lib/data/gio-le";
 import { localize } from "@/lib/i18n/content";
+import bulletin from "../bulletin.module.css";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
@@ -30,142 +35,209 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function PhungVuPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   const isEn = locale === "en";
-  const p = getDictionary(locale).page.liturgy;
+  const dict = getDictionary(locale);
+  const p = dict.page.liturgy;
   const path = (href: string) => localePath(locale, href);
+
   const regularMasses = localize(locale, GIO_LE_THUONG_KY);
   const specialMasses = localize(locale, GIO_LE_DAC_BIET);
   const confessions = localize(locale, GIAI_TOI_CHAU_THANH);
+  const now = new Date();
+  const hoiAnDay = new Date(now.getTime() + 7 * 3600_000).getUTCDay();
+  const todayRowIndex = hoiAnDay === 0 ? 2 : hoiAnDay === 6 ? 1 : 0;
 
   const sacramentsList = [
     [isEn ? "Baptism" : "Rửa tội", "rua-toi"],
     [isEn ? "Confirmation" : "Thêm sức", "them-suc"],
-    [isEn ? "First Holy Communion" : "Rước lễ lần đầu", "ruoc-le-lan-dau"],
+    [isEn ? "First Communion" : "Rước Lễ lần đầu", "ruoc-le-lan-dau"],
     [isEn ? "Reconciliation" : "Hòa giải", "hoa-giai"],
     [isEn ? "Matrimony" : "Hôn phối", "hon-phoi"],
     [isEn ? "Anointing of the Sick" : "Xức dầu bệnh nhân", "xuc-dau-benh-nhan"],
-    [isEn ? "Funeral Rites" : "An táng", "an-tang"],
-    [isEn ? "Sacrament Certificate" : "Chứng nhận Bí tích", "chung-nhan"],
+    [isEn ? "Funerals" : "An táng", "an-tang"],
+    [isEn ? "Certificates" : "Chứng nhận", "chung-nhan"],
   ] as const;
 
   return (
-    <>
-      <section className="newsprint-texture border-b border-ink">
-        <div className="mx-auto max-w-screen-xl px-4 py-12 sm:py-16">
-          <SectionHeader label={p.label} title={p.title} as="h1" />
-          <p className="max-w-2xl font-body text-base leading-relaxed text-neutral-600">
+    <div className={bulletin.page}>
+      <section className={bulletin.routeHeader}>
+        <div className="parish-shell">
+          <SectionHeader label={p.label} title={p.title} as="h1" invert />
+          <p className="max-w-2xl font-body text-[length:var(--text-body)] leading-relaxed text-paper/85">
             {p.description}
           </p>
         </div>
       </section>
 
-      {/* Mass schedule table */}
-      <section className="border-b border-ink">
-        <div className="mx-auto max-w-screen-xl px-4 py-12">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-serif text-3xl font-bold">{p.regular}</h2>
-            <Badge variant="outline">
-              {isEn ? "Per Da Nang Diocese directory · please verify before visiting" : "Theo danh bạ Giáo phận Đà Nẵng · kiểm tra trước khi đi"}
-            </Badge>
+      {/* Regular Mass Schedule */}
+      <section aria-labelledby="regular-mass-title" className="border-b border-muted">
+        <div className="parish-shell py-12 sm:py-16">
+          <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <h2
+                id="regular-mass-title"
+                className="font-serif text-[length:var(--text-section)] font-medium tracking-tight text-ink"
+              >
+                {p.regular}
+              </h2>
+              <p className="mt-1.5 font-sans text-sm text-neutral-600">
+                {isEn
+                  ? "Diocese of Da Nang directory reference (UTC+7)"
+                  : "Tham chiếu danh bạ Giáo phận Đà Nẵng (giờ Hội An)"}
+                {", "}
+                {dict.page.home.updated.toLowerCase()} {NGAY_CAP_NHAT_GIO_LE}
+              </p>
+            </div>
           </div>
-          <div className="overflow-x-auto border border-ink">
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="border-b-2 border-ink bg-ink text-paper">
-                  <th className="px-4 py-3 font-sans text-xs font-bold uppercase tracking-widest">{p.day}</th>
-                  <th className="px-4 py-3 font-sans text-xs font-bold uppercase tracking-widest">{p.mass}</th>
-                  <th className="px-4 py-3 font-sans text-xs font-bold uppercase tracking-widest">
-                    {p.note}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {regularMasses.map((g) => (
-                  <tr key={g.ngay} className="border-b border-muted last:border-b-0 hover:bg-neutral-100">
-                    <td className="px-4 py-4 font-sans text-sm font-semibold uppercase tracking-wider">
-                      {g.ngay}
-                    </td>
-                    <td className="px-4 py-4 font-mono text-xl font-medium">{g.gio.join(" · ")}</td>
-                    <td className="px-4 py-4 font-body text-sm italic text-neutral-600">
-                      {g.ghiChu}
-                    </td>
-                  </tr>
+
+          <div className="grid gap-7 lg:grid-cols-[19rem_1fr] lg:items-start">
+            <NextMassBadge
+              fallbackDate={now.toISOString()}
+              locale={locale}
+              showReference
+              variant="light"
+              className={`${bulletin.bulletinSill} p-6 text-ink`}
+            />
+
+            <div className={`${bulletin.schedule} divide-y divide-muted`}>
+              {regularMasses.map((item, idx) => {
+                const isTodayRow = idx === todayRowIndex;
+                return (
+                  <div
+                    key={item.ngay}
+                    className={`-mx-[clamp(1.25rem,2.5vw,2rem)] grid gap-3 px-[clamp(1.25rem,2.5vw,2rem)] py-5 xl:grid-cols-[10rem_1fr_13rem] xl:items-baseline xl:gap-5 xl:py-6 ${
+                      isTodayRow ? "bg-parish-stone/65" : ""
+                    }`}
+                  >
+                    <div>
+                      <h3 className="font-serif text-xl font-medium text-ink">
+                        {item.ngay}
+                      </h3>
+                      {isTodayRow && (
+                        <span className="mt-0.5 block font-sans text-xs font-semibold text-accent">
+                          {isEn ? "Today's schedule" : "Lịch hôm nay"}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {item.gio.map((hour) => (
+                        <time
+                          key={hour}
+                          dateTime={hour}
+                          className={`${bulletin.massTime} inline-block px-3.5 py-1.5 font-sans text-lg font-semibold tabular-nums ${
+                            isTodayRow ? "bg-ink text-accent-on-ink" : ""
+                          }`}
+                        >
+                          {hour}
+                        </time>
+                      ))}
+                    </div>
+
+                    {item.ghiChu && (
+                      <p className="font-body text-sm leading-relaxed text-neutral-700 xl:text-right">
+                        {item.ghiChu}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Special Feasts & Confession / Adoration */}
+      <section aria-labelledby="special-mass-title" className="border-b border-muted">
+        <div className="parish-shell py-12 sm:py-16">
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
+            <div>
+              <h2
+                id="special-mass-title"
+                className="font-serif text-[length:var(--text-section)] font-medium tracking-tight text-ink"
+              >
+                {p.feasts}
+              </h2>
+              <div className={`${bulletin.schedule} mt-5 divide-y divide-muted`}>
+                {specialMasses.map((d) => (
+                  <div key={d.dip} className="py-5">
+                    <p className="font-serif text-lg font-medium text-ink">{d.dip}</p>
+                    <ul className="mt-2 space-y-1.5 font-body text-[length:var(--text-body)] leading-relaxed text-neutral-700">
+                      {d.le.map((l) => (
+                        <li key={l} className="flex items-start gap-2.5">
+                          <span aria-hidden className="mt-2.5 block size-1.5 shrink-0 rounded-full bg-accent" />
+                          <span>{l}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 font-mono text-xs uppercase tracking-widest text-neutral-500">
-            {isEn
-              ? "Regular mass schedule cross-referenced with Diocese of Da Nang directory; special feasts, confession, and adoration schedule pending parish confirmation."
-              : "Giờ lễ thường kỳ đối chiếu danh bạ Giáo phận Đà Nẵng; lịch lễ đặc biệt, giải tội và chầu đang chờ giáo xứ xác nhận."}
-          </p>
-        </div>
-      </section>
-
-      {/* Special feasts + confession/adoration */}
-      <section className="border-b border-ink">
-        <div className="mx-auto grid max-w-screen-xl grid-cols-1 lg:grid-cols-12">
-          <div className="border-b border-ink p-6 sm:p-8 lg:col-span-7 lg:border-b-0 lg:border-r">
-            <h2 className="mb-6 font-serif text-3xl font-bold">{p.feasts}</h2>
-            <div className="space-y-0 border-t border-ink">
-              {specialMasses.map((d) => (
-                <div key={d.dip} className="border-b border-muted py-4 last:border-b-0">
-                  <p className="font-sans text-sm font-bold uppercase tracking-wider">{d.dip}</p>
-                  <ul className="mt-1 space-y-1">
-                    {d.le.map((l) => (
-                      <li key={l} className="font-body text-sm text-neutral-600">
-                        — {l}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              </div>
             </div>
-          </div>
-          <div className="p-6 sm:p-8 lg:col-span-5">
-            <h2 className="mb-6 font-serif text-3xl font-bold">{p.confession}</h2>
-            <div className="space-y-4">
-              {confessions.map((m) => (
-                <div key={m.muc} className="border border-ink p-4">
-                  <p className="font-sans text-xs font-bold uppercase tracking-widest">{m.muc}</p>
-                  <p className="mt-1 font-body text-sm leading-relaxed">{m.thoiGian}</p>
-                  <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
-                    {m.diaDiem}
-                  </p>
-                </div>
-              ))}
+
+            <div>
+              <h2 className="font-serif text-[length:var(--text-section)] font-medium tracking-tight text-ink">
+                {p.confession}
+              </h2>
+              <div className="mt-5 space-y-4">
+                {confessions.map((m) => (
+                  <div key={m.muc} className={`${bulletin.bulletinSill} p-5`}>
+                    <p className="font-sans text-sm font-semibold text-accent">{m.muc}</p>
+                    <p className="mt-1.5 font-serif text-lg font-medium text-ink">{m.thoiGian}</p>
+                    <p className="mt-1 font-body text-[length:var(--text-body)] text-neutral-700">
+                      {m.diaDiem}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Sacraments overview — inverted */}
-      <section className="newsprint-texture border-b border-ink bg-ink text-paper">
-        <div className="mx-auto max-w-screen-xl px-4 py-16">
-          <SectionHeader label={p.sacramentsLabel} title={p.sacramentsTitle} invert />
-          <p className="max-w-2xl font-body text-base leading-relaxed text-neutral-400">
-            {p.sacramentsDescription}
-          </p>
-          <div className="mt-8 grid grid-cols-1 border-l border-t border-paper sm:grid-cols-2 lg:grid-cols-4">
+      {/* Sacramental guides */}
+      <section aria-labelledby="sacraments-overview-title" className={bulletin.inkBand}>
+        <div className="parish-shell py-12 sm:py-16">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <h2
+                id="sacraments-overview-title"
+                className="font-serif text-[length:var(--text-section)] font-medium tracking-tight text-paper"
+              >
+                {p.sacramentsTitle}
+              </h2>
+              <p className={`mt-2 max-w-xl font-body text-[length:var(--text-body)] leading-relaxed ${bulletin.inkTextMuted}`}>
+                {p.sacramentsDescription}
+              </p>
+            </div>
+            <Link
+              href={path("/bi-tich")}
+              className="inline-flex min-h-11 items-center gap-1.5 font-sans text-sm font-semibold text-accent-on-ink underline-offset-4 hover:underline"
+            >
+              {p.viewAll}
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
             {sacramentsList.map(([ten, slug]) => (
               <Link
                 key={slug}
                 href={path(slug === "chung-nhan" ? "/bi-tich#chung-nhan" : `/bi-tich/${slug}`)}
-                className="group flex min-h-[88px] items-center justify-between border-b border-r border-paper p-4 transition-colors duration-200 hover:bg-paper hover:text-ink"
+                className={`${bulletin.inkCardInteractive} group flex min-h-[5rem] flex-col justify-between p-4`}
               >
-                <span className="font-serif text-xl font-bold">{ten}</span>
-                <span className="font-mono text-xs text-accent">→</span>
+                <span className="font-serif text-lg font-medium text-paper transition-colors group-hover:text-accent-on-ink">
+                  {ten}
+                </span>
+                <span className={`mt-3 self-end transition-transform group-hover:translate-x-0.5 group-hover:text-accent-on-ink ${bulletin.inkTextMuted}`}>
+                  <ArrowRight aria-hidden className="size-4" />
+                </span>
               </Link>
             ))}
-          </div>
-          <div className="mt-8">
-            <ButtonLink href={path("/bi-tich")} variant="secondary" className="border-paper text-paper hover:bg-paper hover:text-ink">
-              {p.viewAll}
-            </ButtonLink>
           </div>
         </div>
       </section>
 
       <Ornament />
-    </>
+    </div>
   );
 }

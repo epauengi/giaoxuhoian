@@ -18,18 +18,21 @@ export function QuickAccessBar({ locale = "vi" }: { locale?: Locale } = {}) {
     ["/lien-he", d.quick.directions, MapPin],
   ] as const;
   return (
-    <nav aria-label={d.quick.label} className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t-2 border-ink bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav aria-label={d.quick.label} className={cn(
+      "grid grid-cols-4 border-t border-accent bg-paper lg:hidden",
+      "parish-quick-fixed fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)]",
+    )}>
       {items.map(([href, label, Icon]) => {
-        const active = isNavItemActive(pathname, href);
+        const active = !href.includes("?") && isNavItemActive(pathname, href);
         return (
           <Link
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex min-h-16 flex-col items-center justify-center gap-1 border-r border-muted px-1 font-sans text-xs font-semibold uppercase tracking-wide transition-colors duration-200 last:border-r-0",
+              "flex min-h-16 flex-col items-center justify-center gap-1 border-r border-muted px-1 font-sans text-xs font-semibold transition-colors duration-200 last:border-r-0",
               active
-                ? "bg-ink text-paper"
+                ? "bg-parish-stone text-accent"
                 : "text-ink hover:bg-neutral-100 active:bg-muted"
             )}
           >

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
 const fieldClasses =
-  "w-full border-b-2 border-ink bg-transparent px-3 py-2 font-mono text-sm transition-colors duration-200 focus-visible:bg-neutral-100 disabled:bg-muted";
+  "min-h-11 w-full rounded-xl border border-muted bg-paper px-3.5 py-2.5 font-body text-base text-ink placeholder:text-neutral-500 transition-[color,background-color,border-color] duration-150 focus-visible:border-accent disabled:bg-muted disabled:opacity-60";
 
 export function Field({
   label,
@@ -14,9 +14,9 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block font-sans text-xs font-semibold uppercase tracking-widest text-neutral-600">
+      <span className="mb-1.5 block font-sans text-sm font-medium text-ink">
         {label}
-        {required && <span className="text-accent"> *</span>}
+        {required && <span aria-hidden="true" className="text-seal"> *</span>}
       </span>
       {children}
     </label>

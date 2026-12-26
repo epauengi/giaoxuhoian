@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/** Editorial section header: mono kicker label + serif title + heavy rule */
 export function SectionHeader({
   label,
   title,
@@ -8,31 +7,35 @@ export function SectionHeader({
   invert = false,
   as: Heading = "h2",
 }: {
-  label: string;
+  label?: string;
   title: string;
   className?: string;
   invert?: boolean;
   as?: "h1" | "h2";
 }) {
   return (
-    <header className={cn("mb-8", className)}>
-      <p
-        className={cn(
-          "mb-2 font-mono text-xs uppercase tracking-widest",
-          invert ? "text-neutral-400" : "text-neutral-500"
-        )}
-      >
-        {label}
-      </p>
+    <header className={cn("mb-5", className)}>
       <Heading
         className={cn(
-          "font-serif text-4xl font-black tracking-tight lg:text-5xl",
-          invert ? "text-paper" : "text-ink"
+          "text-balance font-serif font-medium tracking-[-0.025em]",
+          Heading === "h1"
+            ? "text-[clamp(2.25rem,4.6vw,3.65rem)] leading-[1.06]"
+            : "text-[length:var(--text-section)] leading-[1.15]",
+          invert ? "text-paper" : "text-ink",
         )}
       >
         {title}
       </Heading>
-      <div aria-hidden className={cn("mt-4 h-1 w-24", invert ? "bg-paper" : "bg-ink")} />
+      {label && (
+        <p
+          className={cn(
+            "mt-2 font-sans text-sm font-medium",
+            invert ? "text-accent-on-ink" : "text-neutral-600",
+          )}
+        >
+          {label}
+        </p>
+      )}
     </header>
   );
 }

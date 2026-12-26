@@ -1,0 +1,173 @@
+.parish-site {
+  --parish-gutter: clamp(1rem, 4.5vw, 4.25rem);
+  --parish-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  accent-color: var(--color-accent);
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-accent) var(--color-parish-stone);
+}
+
+.parish-site :is([data-rmiz], [data-rmiz-content]) {
+  position: relative;
+  height: 100%;
+}
+
+.parish-site [data-rmiz-modal-overlay="visible"] {
+  background: #07131df5;
+}
+
+.parish-site :is([data-rmiz-btn-zoom], [data-rmiz-btn-unzoom]) {
+  width: 44px;
+  height: 44px;
+  background: var(--color-ink);
+  color: var(--color-accent-on-ink);
+  outline-color: #fff;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+}
+
+.parish-site button[data-rmiz-btn-zoom]:not(:disabled) {
+  inset: auto 14px 14px auto;
+  clip: auto;
+  clip-path: none;
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+}
+
+.parish-shell {
+  width: min(100% - 2 * var(--parish-gutter), 82rem);
+  margin-inline: auto;
+}
+
+/* The homepage has in-flow mobile shortcuts, so the global bar cannot cover Mass times. */
+.parish-site:has(.home-bulletin) > .parish-quick-fixed {
+  display: none;
+}
+
+.parish-site:has(.home-bulletin) > .parish-footer {
+  padding-bottom: 0;
+}
+
+@media (max-width: 63.999rem) {
+  html:has(.home-bulletin) {
+    scroll-padding-bottom: 1rem;
+  }
+}
+
+/* Single-line floating header bleeding over dark hero & route headers */
+.parish-masthead {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--color-paper);
+  transition:
+    background-color 220ms var(--parish-ease),
+    border-color 220ms var(--parish-ease),
+    color 220ms var(--parish-ease),
+    box-shadow 220ms var(--parish-ease);
+}
+
+.parish-masthead[data-scrolled="true"],
+.parish-masthead[data-over-dark="false"],
+.parish-masthead[data-menu-open="true"] {
+  border-bottom-color: var(--color-muted);
+  background: rgb(247 248 250 / 94%);
+  color: var(--color-ink);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 24px rgb(13 31 45 / 6%);
+}
+
+.parish-masthead[data-menu-open="true"] {
+  background: var(--color-ink);
+  border-bottom-color: rgb(247 248 250 / 12%);
+  color: var(--color-paper);
+}
+
+.parish-masthead-row {
+  min-height: 4.5rem;
+}
+
+.parish-brand-mark {
+  display: block;
+}
+
+.parish-masthead-brand:hover .parish-brand-name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+.parish-masthead[data-over-dark="true"][data-scrolled="false"] :is(a, button):focus-visible,
+.parish-masthead[data-menu-open="true"] :is(a, button):focus-visible {
+  outline-color: var(--color-accent-on-ink);
+}
+
+.parish-masthead-drawer {
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.parish-quick-fixed {
+  box-shadow: 0 -6px 20px rgb(13 31 45 / 8%);
+  border-color: var(--color-muted);
+  background: rgb(247 248 250 / 96%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.parish-site .bg-ink :is(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--color-accent-on-ink);
+}
+
+.parish-story {
+  min-width: 0;
+  border-top: 1px solid var(--color-muted);
+}
+
+.parish-story :is(h2, h3, p) {
+  overflow-wrap: anywhere;
+}
+
+.parish-story-featured {
+  background: #fff;
+  border: 1px solid var(--color-muted);
+  border-radius: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.parish-story > a {
+  border-radius: inherit;
+}
+
+.parish-footer nav {
+  border: 0;
+}
+
+.parish-footer nav p {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.0625rem;
+}
+
+.parish-footer nav a {
+  line-height: 1.5;
+  padding-block: 0.35rem;
+}
+
+.parish-site .prose-newsprint {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parish-masthead {
+    transition: none;
+  }
+}

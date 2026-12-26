@@ -55,11 +55,6 @@ interface MassSlot {
   dayLabel: string;
 }
 
-function parseTimeToMinutes(t: string): number {
-  const [h, m] = t.split(":").map(Number);
-  return h * 60 + m;
-}
-
 const ALL_WEEKLY_MASSES: MassSlot[] = [
   // Thứ 2 đến Thứ 6
   ...[1, 2, 3, 4, 5].flatMap((d) => {
@@ -88,15 +83,14 @@ const ALL_WEEKLY_MASSES: MassSlot[] = [
  * Tìm Thánh lễ tiếp theo dựa trên thời điểm cho trước
  */
 export function getNextMass(date: Date = new Date()): NextMassResult {
-  const currentDay = date.getDay();
-  const currentMinutes = date.getHours() * 60 + date.getMinutes();
+  // Hội An uses UTC+07:00 year-round. Ignore the server/browser time zone.
+  const hoiAn = new Date(date.getTime() + 7 * 60 * 60_000);
+  const currentDay = hoiAn.getUTCDay();
+  const currentMinutes = hoiAn.getUTCHours() * 60 + hoiAn.getUTCMinutes();
 
   // Tìm trong tuần, tính khoảng cách phút từ thời điểm hiện tại
   let bestSlot: MassSlot | null = null;
   let minDiff = Infinity;
-  let isToday = false;
-  let isTomorrow = false;
-
   for (const slot of ALL_WEEKLY_MASSES) {
     const dayDiff = slot.dayOfWeek - currentDay;
     let minuteDiff = dayDiff * 24 * 60 + (slot.minutes - currentMinutes);
@@ -113,12 +107,9 @@ export function getNextMass(date: Date = new Date()): NextMassResult {
   }
 
   if (bestSlot) {
-    // Xác định xem có phải hôm nay hay ngày mai
-    const massDate = new Date(date.getTime() + minDiff * 60 * 1000);
-    isToday = massDate.getDate() === date.getDate();
-    const tomorrow = new Date(date);
-    tomorrow.setDate(date.getDate() + 1);
-    isTomorrow = massDate.getDate() === tomorrow.getDate();
+    const daysAhead = Math.floor((currentMinutes + minDiff) / (24 * 60));
+    const isToday = daysAhead === 0;
+    const isTomorrow = daysAhead === 1;
 
     return {
       time: bestSlot.time,

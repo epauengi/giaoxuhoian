@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { LoginForm } from "@/components/admin/login-form";
+import { NepHienMark } from "@/components/admin/admin-controls";
 
 export const metadata: Metadata = {
   title: "Đăng nhập quản trị",
@@ -9,11 +11,25 @@ export const metadata: Metadata = {
 
 export default function AdminLoginPage() {
   return (
-    <main className="flex min-h-[100dvh] items-center justify-center bg-paper px-4 py-10 sm:px-6">
-      <div className="w-full max-w-md">
-        <Link href="/" className="mb-6 inline-flex min-h-11 items-center gap-3 font-sans text-xs font-bold uppercase tracking-[0.14em] text-neutral-600 underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
-          <span aria-hidden>←</span> Về trang chính
-        </Link>
+    <main className="admin-login">
+      <div className="admin-login-shell">
+        <section className="admin-login-story" aria-labelledby="login-welcome">
+          <Link href="/" className="admin-brand">
+            <NepHienMark />
+            <span>
+              <strong>Giáo xứ Hội An</strong>
+              <span>Quản trị nội dung</span>
+            </span>
+          </Link>
+          <div>
+            <h2 id="login-welcome">Cùng chăm chút từng bản tin giáo xứ.</h2>
+            <p>Không gian làm việc dành cho Ban Truyền thông: soạn bài, rà soát và chia sẻ với cộng đoàn.</p>
+          </div>
+          <Link href="/" className="admin-login-back" aria-label="Về trang chính" title="Về trang chính">
+            <ArrowLeft aria-hidden="true" size={16} strokeWidth={1.75} />
+            <span>Về trang chính</span>
+          </Link>
+        </section>
         <LoginForm />
       </div>
     </main>

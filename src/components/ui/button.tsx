@@ -3,18 +3,19 @@ import Link, { type LinkProps } from "next/link";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-[44px] items-center justify-center gap-2 px-6 font-sans text-xs font-semibold uppercase tracking-widest transition-[color,background-color,border-color,transform] duration-200 active:translate-y-px disabled:pointer-events-none",
+  "inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-sans text-sm font-semibold transition-[color,background-color,border-color,transform] duration-200 active:translate-y-px motion-reduce:active:translate-y-0 disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {
         primary:
-          "bg-ink text-paper border border-transparent hover:bg-paper hover:text-ink hover:border-ink",
-        secondary: "border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper",
-        link: "px-0 text-ink underline-offset-4 decoration-2 decoration-accent hover:underline",
+          "bg-ink text-paper border border-transparent hover:bg-accent hover:text-paper",
+        secondary:
+          "border border-muted bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper",
+        link: "rounded-none px-0 text-accent underline-offset-4 decoration-2 decoration-accent hover:underline",
       },
     },
     defaultVariants: { variant: "primary" },
-  }
+  },
 );
 
 export function Button({

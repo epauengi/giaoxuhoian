@@ -1,15 +1,80 @@
 function Skeleton({ className }: { className: string }) {
-  return <div aria-hidden className={`animate-pulse bg-muted ${className}`} />;
+  return (
+    <div
+      aria-hidden="true"
+      className={`admin-skeleton motion-safe:animate-pulse ${className}`}
+    />
+  );
 }
 
 export default function ArticlesLoading() {
   return (
-    <main aria-busy="true" aria-label="Đang tải danh sách bài viết" className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-      <div className="border-b-2 border-ink pb-7"><Skeleton className="h-3 w-24" /><Skeleton className="mt-5 h-4 w-32" /><Skeleton className="mt-2 h-12 w-56" /><Skeleton className="mt-3 h-5 w-full max-w-xl" /></div>
-      <div className="grid grid-cols-3 divide-x divide-ink border-b-2 border-ink bg-neutral-100"><Skeleton className="m-5 h-12" /><Skeleton className="m-5 h-12" /><Skeleton className="m-5 h-12" /></div>
-      <div className="mt-8 border-2 border-ink p-5"><Skeleton className="h-4 w-36" /><div className="mt-4 grid gap-3 md:grid-cols-4"><Skeleton className="h-11" /><Skeleton className="h-11" /><Skeleton className="h-11" /><Skeleton className="h-11" /></div></div>
-      <div className="mt-5 hidden border-2 border-ink lg:block"><Skeleton className="h-14" /><div className="space-y-px p-4"><Skeleton className="h-20" /><Skeleton className="h-20" /><Skeleton className="h-20" /></div></div>
-      <div className="mt-5 space-y-3 lg:hidden"><Skeleton className="h-44" /><Skeleton className="h-44" /></div>
+    <main
+      aria-busy="true"
+      aria-label="Đang tải danh sách bài viết"
+      className="admin-page"
+    >
+      <div className="admin-page-heading">
+        <div>
+          <Skeleton className="h-3.5 w-28" />
+          <Skeleton className="mt-2.5 h-8 w-40" />
+          <Skeleton className="mt-2 h-4 w-72 max-w-full" />
+        </div>
+        <Skeleton className="h-11 w-36" />
+      </div>
+
+      <div className="admin-overview">
+        <div>
+          <Skeleton className="h-3.5 w-14" />
+          <Skeleton className="mt-2 h-6 w-10" />
+        </div>
+        <div>
+          <Skeleton className="h-3.5 w-14" />
+          <Skeleton className="mt-2 h-6 w-10" />
+        </div>
+        <div>
+          <Skeleton className="h-3.5 w-16" />
+          <Skeleton className="mt-2 h-6 w-10" />
+        </div>
+      </div>
+
+      <div className="admin-panel admin-filter-panel mt-6">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,11rem))]">
+          <Skeleton className="h-11" />
+          <Skeleton className="h-11" />
+          <Skeleton className="h-11" />
+          <Skeleton className="h-11" />
+        </div>
+        <div className="mt-4 border-t border-[var(--admin-border)] pt-3">
+          <Skeleton className="h-4 w-36" />
+        </div>
+      </div>
+
+      <div className="admin-panel mt-5 hidden overflow-hidden lg:block">
+        <div className="border-b border-[var(--admin-border)] bg-[var(--admin-surface-alt)] px-4 py-3">
+          <Skeleton className="h-4 w-full" />
+        </div>
+        <div className="divide-y divide-[var(--admin-border)] px-4">
+          <div className="py-4">
+            <Skeleton className="h-12 w-full" />
+          </div>
+          <div className="py-4">
+            <Skeleton className="h-12 w-full" />
+          </div>
+          <div className="py-4">
+            <Skeleton className="h-12 w-full" />
+          </div>
+        </div>
+      </div>
+
+      <div className="admin-panel mt-5 divide-y divide-[var(--admin-border)] lg:hidden">
+        <div className="p-4">
+          <Skeleton className="h-28 w-full" />
+        </div>
+        <div className="p-4">
+          <Skeleton className="h-28 w-full" />
+        </div>
+      </div>
     </main>
   );
 }
